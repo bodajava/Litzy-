@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+   Litzy 💖 — القرآن الكريم بالإسبانية | سورة البقرة كاملة
+   ترجمة معتمدة: الشيخ عيسى غارثيا · التفسير: التفسير الميسر
+   HTML5 + CSS3 + Vanilla JS فقط — بدون أي مكتبات أو أطر عمل
+  ============================================================
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9F5">
+  <meta name="description" content="Litzy 💖 — Sura Al-Baqara completa (286 aleyas) con traducción comentada y explicación (tafsir) en español: Isa García y Noor International.">
+
+  <title>Litzy 💖</title>
+
+  <!-- خطوط: خط قرآني عثماني (Amiri Quran) + خط لاتيني مريح. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- تعجيل الاتصال بمصدر البيانات والصوت -->
+  <link rel="preconnect" href="https://quranenc.com" crossorigin>
+  <link rel="dns-prefetch" href="https://everyayah.com">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+</head>
+
+<body>
+
+  <!-- ورود متطايرة في الخلفية (زخرفية بحتة) -->
+  <div class="petals" aria-hidden="true">
+    <span class="petal">🌸</span><span class="petal">🌷</span><span class="petal">🌺</span>
+    <span class="petal">💗</span><span class="petal">🌹</span><span class="petal">🌸</span>
+  </div>
+
+  <!-- ===================== الهيرو / الإهداء ===================== -->
+  <header class="hero">
+    <div class="wrap hero__inner">
+
+      <!-- زخرفة ورد أعلى الهيرو -->
+      <div class="hero__garland" aria-hidden="true">🌸 ⋆ 🌹 ⋆ 🌺 ⋆ 🌷 ⋆ 🌸</div>
+      <p class="hero__eyebrow">Para ti, con amor</p>
+
+      <h1 class="hero__title">Litzy <span class="hero__heart" aria-hidden="true">💖</span></h1>
+
+      <!-- جملة الإهداء -->
+      <p class="dedication" lang="es">
+        <span class="dedication__flower" aria-hidden="true">🌸</span>
+        Hecho especialmente para ti, Litzy
+        <span class="dedication__flower" aria-hidden="true">🌸</span>
+      </p>
+      <p class="dedication__es">Con todo mi cariño 💗</p>
+
+      <!-- الخَتم الشمعي: توقيع الرسالة -->
+      <div class="hero__divider" aria-hidden="true">
+        <span class="hero__line"></span>
+        <span class="hero__rose">💖</span>
+        <span class="hero__line"></span>
+      </div>
+
+      <p class="hero__sub">
+        <span dir="rtl" lang="ar">سُورَةُ البَقَرَة</span>
+        <span class="dot" aria-hidden="true">•</span>
+        Sura Al-Baqara
+      </p>
+      <p class="hero__meta">286 aleyas · Traducción comentada y explicación en español</p>
+
+    </div>
+  </header>
+
+  <!-- ===================== شريط الأدوات (لاصق) ===================== -->
+  <div class="toolbar" id="toolbar">
+    <div class="wrap">
+
+      <!-- البحث -->
+      <div class="search">
+        <span class="search__icon" aria-hidden="true">🌸</span>
+        <label class="sr-only" for="searchInput">Buscar en la traducción, el tafsir o por número de aleya</label>
+        <input type="search" id="searchInput" class="search__input"
+               placeholder="Buscar… / ابحث…" autocomplete="off" inputmode="search">
+        <button type="button" id="clearSearch" class="search__clear" aria-label="Borrar búsqueda" hidden>×</button>
+      </div>
+
+      <!-- التنقل السريع -->
+      <div class="nav-row">
+        <div class="jump">
+          <label class="sr-only" for="jumpInput">Ir a la aleya</label>
+          <input type="number" id="jumpInput" class="jump__input" min="1" max="286"
+                 placeholder="Nº" inputmode="numeric">
+          <button type="button" id="jumpBtn" class="btn btn--solid jump__btn">Ir</button>
+        </div>
+
+        <button type="button" id="toggleAllTafsir" class="btn btn--ghost" aria-pressed="true">
+          <span aria-hidden="true">📖</span> <span id="toggleAllLabel">Ocultar explicación</span>
+        </button>
+      </div>
+
+      <!-- شرائح تنقل لآيات مختارة -->
+      <div class="chips" id="chips">
+        <button type="button" class="chip" data-jump="1">🌸 Inicio</button>
+        <button type="button" class="chip" data-jump="152">🌷 152</button>
+        <button type="button" class="chip" data-jump="186">💗 186</button>
+        <button type="button" class="chip" data-jump="255">🌹 Al-Kursi 255</button>
+        <button type="button" class="chip" data-jump="285">🌺 285</button>
+        <button type="button" class="chip" data-jump="286">💖 286</button>
+      </div>
+
+      <p class="results" id="resultsCount" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- ===================== المحتوى ===================== -->
+  <main class="wrap main">
+
+    <!-- البسملة -->
+    <div class="basmala-card">
+      <p class="basmala" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p class="basmala__es">En el nombre de Dios, el Compasivo, el Misericordioso</p>
+    </div>
+
+    <!-- حالة التحميل -->
+    <div id="loading" class="loading">
+      <div class="loading__flower" aria-hidden="true">🌸</div>
+      <p class="loading__text">Cargando la sura con su explicación…</p>
+      <p class="loading__sub" dir="rtl" lang="ar">جارٍ تحميل السورة كاملة…</p>
+    </div>
+
+    <!-- حالة الخطأ -->
+    <div id="errorState" class="error" hidden>
+      <div class="error__flower" aria-hidden="true">🥀</div>
+      <p class="error__title">No se pudieron descargar todas las aleyas</p>
+      <p class="error__hint" id="errorHint">Revisa tu conexión e inténtalo de nuevo.</p>
+      <button type="button" id="retryBtn" class="btn btn--solid">Reintentar 🌸</button>
+    </div>
+
+    <!-- زر تحميل الآيات السابقة (يظهر بعد القفز لآية بعيدة) -->
+    <button type="button" id="loadPrev" class="btn btn--solid btn--block btn--prev" hidden>🌸 Ver aleyas anteriores</button>
+
+    <!-- بطاقات الآيات -->
+    <section id="versesContainer" class="verses" aria-label="Aleyas de la sura Al-Baqara"></section>
+
+    <!-- نقطة مراقبة التمرير للتحميل التدريجي -->
+    <div id="sentinel" class="sentinel" aria-hidden="true"></div>
+    <button type="button" id="loadMore" class="btn btn--solid btn--block" hidden>Ver más aleyas 🌷</button>
+
+    <!-- لا نتائج -->
+    <div id="emptyState" class="empty" hidden>
+      <span class="empty__icon" aria-hidden="true">🌷</span>
+      <p class="empty__title">No se encontraron resultados</p>
+      <p class="empty__hint">Prueba con otra palabra o con el número de la aleya.</p>
+    </div>
+
+  </main>
+
+  <!-- ===================== التذييل ===================== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="site-footer__flowers" aria-hidden="true">🌸 ⋆ 🌷 ⋆ 🌹 ⋆ 🌺 ⋆ 🌸</p>
+      <p>Traducción comentada: <strong>Isa García</strong> · Explicación y notas: <strong>Noor International</strong></p>
+      <p class="site-footer__small">Texto uzmání y traducciones de quranenc.com · Recitación: Mishary Al-Afasy</p>
+      <p class="site-footer__love">Hecho con 💖 para Litzy</p>
+    </div>
+  </footer>
+
+  <button type="button" id="backToTop" class="to-top" aria-label="Volver arriba" hidden>🌸</button>
+
+  <audio id="player" preload="none"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
