@@ -438,20 +438,27 @@ h1, h2, h3 { color: var(--plum); margin: 0; line-height: 1.25; }
 }
 .tafsir.is-open { display: block; }
 
-.tafsir__main p, .tafsir__nota p {
+.tafsir__part p {
   margin: 0;
   font-family: var(--font-ui);
   font-size: .97rem; line-height: 1.85;
   color: var(--ink);
 }
 
-.tafsir__nota {
+/* كل قسم داخل صندوق الشرح يفصله خط ورديّ منقّط */
+.tafsir__part + .tafsir__part {
   margin-top: 13px;
   padding-top: 11px;
   border-top: 1px dashed var(--rose);
 }
-.tafsir__nota p { font-size: .92rem; color: var(--ink); }
-.tafsir__nota p + p { margin-top: 9px; }
+
+/* أقسام التفسير العربية */
+.tafsir__ar {
+  direction: rtl;
+  text-align: right;
+  font-size: 1.02rem !important;
+  line-height: 2 !important;
+}
 
 .card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
 
